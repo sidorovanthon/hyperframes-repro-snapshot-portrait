@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="5"
+      data-width="1080"
+      data-height="1920"
+    >
+      <video id="el-v" class="clip" data-start="0" data-duration="5" data-track-index="0"
+             src="video.mp4" data-has-audio="false" muted playsinline
+             style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;"></video>
+      <div id="bottom-marker" class="clip" data-start="0" data-duration="5" data-track-index="1"
+           style="position:absolute;left:50%;bottom:100px;transform:translateX(-50%);font-size:96px;color:#fff;background:#000;padding:24px;">
+        BOTTOM
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
